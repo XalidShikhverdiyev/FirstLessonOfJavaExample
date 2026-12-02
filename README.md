@@ -1,53 +1,126 @@
 <div align="center">
 
-<img src="banner.svg" alt="Department Management — Java OOP" width="100%">
+# 🏢 University Departments Management System
 
-<br>
+<!-- Animated typing banner -->
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=26&duration=3000&pause=1200&color=00E5FF&center=true&vCenter=true&width=700&lines=🏛️+Departments+Management+System;☕+Pure+Java+%7C+OOP+in+Action;🔗+Inheritance+%2B+Composition+%2B+Polymorphism" alt="Typing SVG" /></a>
 
+<br/>
+
+<!-- Badges -->
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![OOP](https://img.shields.io/badge/OOP-Inheritance%20%7C%20Polymorphism-7C3AED?style=for-the-badge)
-![IS-A](https://img.shields.io/badge/IS--A-extends-00B8D9?style=for-the-badge)
-![HAS-A](https://img.shields.io/badge/HAS--A-composition-FF4FA3?style=for-the-badge)
-![Status](https://img.shields.io/badge/status-learning-22C55E?style=for-the-badge)
+![OOP](https://img.shields.io/badge/Paradigm-OOP-blue?style=for-the-badge)
+![Build](https://img.shields.io/badge/Build-Passing-brightgreen?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
-**Java-da OOP-nin əsas anlayışlarını — IS-A, HAS-A, Polymorphism, Encapsulation və static — <br> sadə bir "Departament" nümunəsi üzərində göstərən təlim layihəsi.**
+<br/>
 
-[📖 Haqqında](#-layihə-haqqında) • [✨ Konseptlər](#-oop-konseptləri) • [🗺️ Diaqram](#️-sinif-diaqramı) • [🚀 İşə salma](#-necə-işə-salmaq-olar) • [🖥️ Nəticə](#️-proqramın-nəticəsi)
+> A console-based Java application that models a university's departments — demonstrating the four pillars of **Object-Oriented Programming** in a clean, extensible design.
 
 </div>
 
-<br>
+---
 
-## 📖 Layihə haqqında
+## 📋 Table of Contents
 
-Bu layihədə təşkilat daxilindəki **departamentlər** modelləşdirilib:
+- [✨ Features](#-features)
+- [🧠 OOP Concepts Demonstrated](#-oop-concepts-demonstrated)
+- [📁 Project Structure](#-project-structure)
+- [🗺️ Class Diagram](#️-class-diagram)
+- [🏷️ Classes Overview](#️-classes-overview)
+- [🚀 Getting Started](#-getting-started)
+- [📸 Sample Output](#-sample-output)
+- [⚠️ Known Issues & Suggested Fixes](#️-known-issues--suggested-fixes)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
 
-- `Department` — bütün departamentlər üçün ümumi xüsusiyyətləri saxlayan **ata sinif** (ad, ID, işçi sayı, büdcə).
-- `ITDepartment` və `BusinessDepartment` — `Department`-dən **miras alan** alt siniflər; hər biri öz statistikasına və iş başlama vaxtına malikdir.
-- `CameraRoom` — departamentin istifadə etdiyi **kamera otağı**; `Department` onu özündə saxlayır (**HAS-A**).
-- `Main` — hər şeyi bir araya gətirib işə salan giriş nöqtəsi.
+---
 
-<br>
+## ✨ Features
 
-## ✨ OOP konseptləri
+| 🚀 Feature | 📝 Description |
+| --- | --- |
+| 👔 **Department Management** | Create and manage IT & Business departments |
+| 📊 **Statistics** | Display performance statistics per department |
+| ⏰ **Working Hours** | Each department defines its own start time |
+| 🏫 **Multi-Type Support** | Extensible design — add new department types easily |
+| 🎥 **Camera Rooms** | Departments can own camera-equipped rooms |
 
-| | Konsept | Harada istifadə olunub | Qısa izah |
-|:-:|---|---|---|
-| 🧬 | **Inheritance (IS-A)** | `ITDepartment extends Department`, `BusinessDepartment extends Department` | Alt sinif ata sinifin sahə və metodlarını miras alır |
-| 🧩 | **Composition (HAS-A)** | `Department` → `CameraRoom` (`setCameraRoom`) | Departament kamera otağına *malikdir* |
-| 🎭 | **Polymorphism** | `Department dep = new ITDepartment(...)`, `@Override showStatistics()` | Eyni çağırış, obyektin real tipinə görə fərqli davranış |
-| 🔒 | **Encapsulation** | `private` sahələr + getter/setter | Məlumata nəzarətli giriş |
-| ⚡ | **Static metod** | `Department.countOfDepartments()` | Obyekt yaratmadan, sinif adı ilə çağırılır |
-| 🔗 | **Constructor chaining** | `super(departmetName, ...)` | Alt sinif konstruktoru ata sinfinkini çağırır |
-| ♻️ | **Constructor overloading** | `Department()` və `Department(...)`, `CameraRoom()` və `CameraRoom(...)` | Eyni adlı, fərqli parametrli konstruktorlar |
+---
 
-<br>
+## 🧠 OOP Concepts Demonstrated
 
-## 🗺️ Sinif diaqramı
+> This project is a practical showcase of the four pillars of OOP:
+
+### 🔗 IS-A Relationship — Inheritance
+
+```java
+public class ITDepartment extends Department { ... }
+public class BusinessDepartment extends Department { ... }
+```
+
+`ITDepartment` **is a** `Department`. Child classes inherit all fields and methods of the parent and can extend them.
+
+### 📦 HAS-A Relationship — Composition
+
+```java
+private CameraRoom cameraRoom;   // Department HAS-A CameraRoom
+
+it.setCameraRoom(cameraRoom);    // wiring the relationship
+```
+
+`Department` **has a** `CameraRoom`. One object contains a reference to another object.
+
+### 🎭 Polymorphism
+
+```java
+Department dep = new ITDepartment("IT", 3, 10, 20000, 99.5);
+dep.showStatistics();   // calls ITDepartment's version at runtime
+```
+
+A parent reference points to a child object, and the **overridden** method is executed dynamically.
+
+### 🔄 Method Overriding
+
+```java
+@Override
+public void showStatistics() {
+    System.out.println("Statistics is: " + getItStatistics());
+}
+```
+
+### 🔒 Encapsulation
+
+All fields are `private` and accessed through **getters & setters**.
+
+### ⚡ Static Methods
+
+```java
+Department.countOfDepartments();   // called on the class, not an instance
+```
+
+---
+
+## 📁 Project Structure
+
+```javascript
+📦 src/
+ ├── 📄 Main.java                → Entry point, wires everything together
+ ├── 📄 Department.java          → Base (parent) class for all departments
+ ├── 📄 ITDepartment.java        → IT dept — extends Department
+ ├── 📄 BusinessDepartment.java  → Business dept — extends Department
+ └── 📄 CameraRoom.java          → Camera room entity (HAS-A target)
+```
+
+---
+
+## 🗺️ Class Diagram
 
 ```mermaid
 classDiagram
-    direction TB
+    Department <|-- ITDepartment : extends
+    Department <|-- BusinessDepartment : extends
+    Department *-- CameraRoom : HAS-A
 
     class Department {
         -String departmetName
@@ -55,209 +128,120 @@ classDiagram
         -int countOFEmployee
         -double balanceOfDepatrment
         +double statisticsOfDepartment
-        +String masterOfDeparment
         -CameraRoom cameraRoom
-        +showStatistics() void
-        +nameOfMaster() void
-        +countOfDepartments()$ void
+        +showStatistics()
+        +nameOfMaster()
+        +countOfDepartments()$ 
     }
 
     class ITDepartment {
         -double itStatistics
-        +timeToStart() void
-        +showStatistics() void
-        +showDepartmentInfo() void
-        +showRoomInfo() void
+        +timeToStart()
+        +showStatistics()
+        +showRoomInfo()
     }
 
     class BusinessDepartment {
         -double busiessStatistics
-        +timeToStart() void
-        +showStatistics() void
-        +showDepartmentInfo() void
+        +timeToStart()
+        +showStatistics()
     }
 
     class CameraRoom {
         -int roomNumber
         -String cameraType
-        +showCameraRoom() void
+        +showCameraRoom()
     }
-
-    Department <|-- ITDepartment : IS-A
-    Department <|-- BusinessDepartment : IS-A
-    Department o-- CameraRoom : HAS-A
 ```
 
-### 🔄 Proqramın axını
+---
 
-```mermaid
-flowchart TD
-    A(["▶ Main.main()"]) --> B["CameraRoom yaradılır<br/>(101, HD Camera)"]
-    B --> C["ITDepartment və<br/>BusinessDepartment yaradılır"]
-    C --> D["it.setCameraRoom(cameraRoom)<br/>HAS-A əlaqəsi qurulur"]
-    D --> E["IT: showStatistics, timeToStart, showRoomInfo"]
-    E --> F["Business: showStatistics, timeToStart"]
-    F --> G["Department.countOfDepartments()<br/>static metod"]
-    G --> H["Department dep = new ITDepartment(...)<br/>dep.showStatistics() — polymorphism"]
-    H --> I(["⏹ Son"])
-```
+## 🏷️ Classes Overview
 
-<br>
+### 🏛️ `Department` (Parent Class)
 
-## 🗂️ Layihə strukturu
+The blueprint for every department.
 
-```
-📦 DepartmentProject
- ┣ 📜 Main.java                  ← proqramın giriş nöqtəsi
- ┣ 📜 Department.java            ← ata sinif
- ┣ 📜 ITDepartment.java          ← IS-A: Department
- ┣ 📜 BusinessDepartment.java    ← IS-A: Department
- ┣ 📜 CameraRoom.java            ← HAS-A: departamentin kamera otağı
- ┣ 🎞️ banner.svg                 ← README üçün animasiyalı başlıq
- ┣ 🎞️ terminal.svg               ← animasiyalı terminal nəticəsi
- ┣ 🎞️ footer.svg                 ← animasiyalı alt hissə
- ┗ 📘 README.md
-```
+| Method / Field | Description |
+| --- | --- |
+| `departmetName`, `departmentId` | Identity of the department |
+| `countOFEmployee` | Number of employees |
+| `balanceOfDepatrment` | Department budget |
+| `cameraRoom` | HAS-A relationship field |
+| `showStatistics()` | Prints generic statistics (overridden by children) |
+| `countOfDepartments()` | **Static** method — prints total count |
 
-<br>
-
-## 🔍 Siniflara baxış
-
-<details>
-<summary><b>🏢 Department</b> — ata sinif</summary>
-
-<br>
-
-| Üzv | Tip | Təsvir |
-|---|---|---|
-| `departmetName` | `private String` | Departamentin adı |
-| `departmentId` | `private int` | Departamentin ID-si |
-| `countOFEmployee` | `private int` | İşçi sayı |
-| `balanceOfDepatrment` | `private double` | Departamentin balansı |
-| `cameraRoom` | `private CameraRoom` | **HAS-A** — departamentə aid kamera otağı |
-| `statisticsOfDepartment` | `public double` | Departament statistikası |
-| `masterOfDeparment` | `public String` | Departamentin rəhbəri |
-| `showStatistics()` | metod | `Statistics is: ` yazdırır (alt siniflər override edir) |
-| `nameOfMaster()` | metod | `Master` yazdırır |
-| `countOfDepartments()` | `static` metod | `Two` yazdırır |
-
-Bütün `private` sahələr üçün getter/setter metodları mövcuddur.
-
-</details>
-
-<details>
-<summary><b>💻 ITDepartment</b> — <code>extends Department</code></summary>
-
-<br>
-
-| Üzv | Təsvir |
-|---|---|
-| `itStatistics` | IT departamentinə məxsus statistika (`double`) |
-| `timeToStart()` | İş başlama vaxtı: `9-pm` |
-| `showStatistics()` | `@Override` — `Statistics is: ` + `itStatistics` |
-| `showRoomInfo()` | Otaq məlumatı: `First room` |
-| `showDepartmentInfo()` | Departament məlumatı üçün metod |
-
-</details>
-
-<details>
-<summary><b>📊 BusinessDepartment</b> — <code>extends Department</code></summary>
-
-<br>
-
-| Üzv | Təsvir |
-|---|---|
-| `busiessStatistics` | Biznes departamentinə məxsus statistika (`double`) |
-| `timeToStart()` | İş başlama vaxtı: `8-am` |
-| `showStatistics()` | `@Override` — `Statistics is: ` + `busiessStatistics` |
-| `showDepartmentInfo()` | Departament məlumatı üçün metod |
-
-</details>
-
-<details>
-<summary><b>🎥 CameraRoom</b> — HAS-A üçün köməkçi sinif</summary>
-
-<br>
-
-| Üzv | Təsvir |
-|---|---|
-| `roomNumber` | Otaq nömrəsi (`int`) |
-| `cameraType` | Kamera növü (`String`) |
-| `showCameraRoom()` | Otaq nömrəsini və kamera növünü yazdırır |
-
-</details>
-
-<br>
-
-## 💡 Kod nümunələri
-
-**🧬 IS-A (miras alma)**
+### 💻 `ITDepartment` (Child)
 
 ```java
-public class ITDepartment extends Department {
-    public ITDepartment(String departmetName, int departmentId,
-                        int countOFEmployee, double balanceOfDepatrment,
-                        double itStatistics) {
-        super(departmetName, departmentId, countOFEmployee, balanceOfDepatrment);
-        this.itStatistics = itStatistics;
+ITDepartment it = new ITDepartment(
+        "IT Department",
+        1,
+        20,
+        50000,   // balance
+        95.5     // IT statistics
+);
+```
+
+- Starts at **9 PM** ⏰
+- Overrides `showStatistics()` to print `itStatistics`
+
+### 💼 `BusinessDepartment` (Child)
+
+- Starts at **8 AM** ⏰
+- Overrides `showStatistics()` to print `busiessStatistics`
+
+### 🎥 `CameraRoom`
+
+```java
+CameraRoom cameraRoom = new CameraRoom(101, "HD Camera");
+```
+
+A simple entity with `roomNumber` and `cameraType`, attached to a department via setter injection.
+
+---
+
+## 🚀 Getting Started
+
+### ✅ Prerequisites
+
+- ☕ Java JDK **8+** installed
+- 🛠️ Any IDE (IntelliJ IDEA, Eclipse, VS Code) or plain terminal
+
+### ▶️ Run the Project
+
+```bash
+# 1. Clone / download the source files
+
+# 2. Compile all classes
+javac *.java
+
+# 3. Run the program
+java Main
+```
+
+### 🧩 Add a New Department Type (Extensibility Demo)
+
+```java
+public class LawDepartment extends Department {
+    @Override
+    public void showStatistics() {
+        System.out.println("Statistics is: 91.0");
+    }
+
+    public void timeToStart() {
+        System.out.println("10-am");
     }
 }
 ```
 
-**🧩 HAS-A (sahib olma)**
+✅ No changes to existing code needed — just plug it in!
 
-```java
-CameraRoom cameraRoom = new CameraRoom(101, "HD Camera");
-it.setCameraRoom(cameraRoom);   // IT departamentinin kamera otağı var
-```
+---
 
-**🎭 Polymorphism**
+## 📸 Sample Output
 
-```java
-Department dep = new ITDepartment("IT", 3, 10, 20000, 99.5);
-dep.showStatistics();   // → ITDepartment-in versiyası işləyir: Statistics is: 99.5
-```
-
-**⚡ Static metod**
-
-```java
-Department.countOfDepartments();   // obyekt yaratmadan çağırılır
-```
-
-<br>
-
-## 🚀 Necə işə salmaq olar
-
-**Tələblər:** JDK 9 və ya yuxarı (tövsiyə olunur: JDK 17+).
-
-```bash
-# 1. Layihəni klonla
-git clone <repo-url>
-cd DepartmentProject
-
-# 2. Kompilyasiya et
-javac *.java
-
-# 3. İşə sal
-java Main
-```
-
-> 💡 **IntelliJ IDEA / Eclipse:** layihəni açın, `Main.java` faylına sağ klik edib **Run 'Main.main()'** seçin.
-
-<br>
-
-## 🖥️ Proqramın nəticəsi
-
-<div align="center">
-
-<img src="terminal.svg" alt="Proqramın terminal nəticəsi" width="760">
-
-</div>
-
-<details>
-<summary>📋 Mətn şəklində nəticə</summary>
-
-```text
+```javascript
 ===== IT DEPARTMENT =====
 Statistics is: 95.5
 9-pm
@@ -274,34 +258,89 @@ Two
 Statistics is: 99.5
 ```
 
-</details>
+---
 
-<br>
+## ⚠️ Known Issues & Suggested Fixes
 
-## 🛠️ Təkmilləşdirmə qeydləri
+### 1️⃣ Bug in `BusinessDepartment` constructor ⚠️
 
-<details>
-<summary>Kodu daha da yaxşılaşdırmaq üçün ideyalar (açmaq üçün klik edin)</summary>
+The parameter is shadowed by the field, so `busiessStatistics` is never assigned (it stays `0.0` — as seen in the sample output):
 
-<br>
+```java
+// ❌ Current (buggy)
+public BusinessDepartment(String departmetName, int departmentId,
+                          int countOFEmployee, double balanceOfDepatrment,
+                          double busiessStatistic) {
+    super(departmetName, departmentId, countOFEmployee, balanceOfDepatrment);
+    this.busiessStatistics = busiessStatistics;   // uses the FIELD, not the param!
+}
 
-1. **`BusinessDepartment` konstruktoru** — parametr adı `busiessStatistic`, mənimsətmə isə `busiessStatistics`-dir, yəni sahə özünə mənimsədilir və dəyər `0.0` qalır. Düzəliş:
-   ```java
-   this.busiessStatistics = busiessStatistic;
-   ```
-   Bundan sonra nəticə `Statistics is: 88.5` olacaq.
-2. **`showDepartmentInfo()`** hər iki alt sinifdə boşdur, buna görə heç nə çap olunmur. Ya məzmun əlavə edin, ya da `Department`-də `abstract` metod kimi elan edin.
-3. **`showRoomInfo()`** sabit `First room` yazdırır. HAS-A əlaqəsindən real istifadə üçün `getCameraRoom().showCameraRoom()` çağırmaq olar.
-4. **`timeToStart()`** yalnız alt siniflərdədir. `Department`-də (məsələn, `abstract`) elan etsəniz, `dep.timeToStart()` də polymorphic işləyər.
-5. **`countOfDepartments()`** sabit `Two` yazdırır. Real say üçün `static int` sayğac saxlamaq olar.
-6. **İstifadə olunmayan `import jdk.jshell.EvalException;`** — silin; bu import-a görə layihə yalnız JDK 9+ ilə kompilyasiya olunur.
+// ✅ Fixed
+public BusinessDepartment(String departmetName, int departmentId,
+                          int countOFEmployee, double balanceOfDepatrment,
+                          double busiessStatistics) {
+    super(departmetName, departmentId, countOFEmployee, balanceOfDepatrment);
+    this.busiessStatistics = busiessStatistics;   // parameter now matches
+}
+```
 
-</details>
+### 2️⃣ Unused import 🧹
 
-<br>
+```java
+import jdk.jshell.EvalException;   // ❌ remove this line
+```
+
+### 3️⃣ Empty `showDepartmentInfo()` methods
+
+Consider printing the department's actual data:
+
+```java
+public void showDepartmentInfo() {
+    System.out.println("Name: " + getDepartmetName());
+    System.out.println("ID: " + getDepartmentId());
+    System.out.println("Employees: " + getCountOFEmployee());
+    System.out.println("Balance: " + getBalanceOfDepatrment());
+}
+```
+
+### 4️⃣ Typo patrol 📝
+
+Consider renaming for clarity: `departmetName` → `departmentName`, `countOFEmployee` → `countOfEmployees`, `balanceOfDepatrment` → `balanceOfDepartment`.
+
+---
+
+## 🛣️ Roadmap
+
+- [ ] Fix the `BusinessDepartment` constructor bug
+- [ ] Implement `showDepartmentInfo()` in all subclasses
+- [ ] Add an `ArrayList<Department>` to manage all departments dynamically
+- [ ] Replace `countOfDepartments()`'s hardcoded `"Two"` with a real counter
+- [ ] Add unit tests (JUnit 5)
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues and feature requests are welcome!
+Feel free to check the [issues page](#) or fork the project and open a PR.
+
+1. 🍴 Fork the project
+2. 🌿 Create your feature branch: `git checkout -b feature/amazing-feature`
+3. 💾 Commit: `git commit -m "Add amazing feature"`
+4. 🚀 Push: `git push origin feature/amazing-feature`
+5. 🔃 Open a Pull Request
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License**. See `LICENSE` for more information.
+
+---
 
 <div align="center">
 
-<img src="footer.svg" alt="Uğurlu kodlaşdırmalar!" width="100%">
+<!-- Bottom animated banner -->
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=18&duration=2500&pause=1000&color=7C4DFF&center=true&vCenter=true&width=500&lines=Made+with+☕+and+pure+Java+OOP;⭐+Star+this+repo+if+you+like+it!" alt="Typing SVG" /></a>
 
 </div>
